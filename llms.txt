@@ -1,0 +1,31 @@
+# STEREO Screencast
+
+> An agent skill that turns a raw screen recording into something watchable. It reads
+> the recording twice — the speech and the text on screen — lays both on one timeline,
+> splits it into meaningful parts, proposes hooks for Reels and Threads with every fact
+> checked against the material, then speeds up the dead waiting, blurs pop-up
+> notifications and cuts the recording controls in a single ffmpeg pass.
+
+The point of the project: on a screencast the content lives in the frame, not in the
+voice. A real recording gave zero spoken words and 5418 characters of screen text.
+
+## Start here
+
+- [SKILL.md](SKILL.md): the sequence an agent follows, and where it must stop and ask.
+- [README.md](README.md): the problem, measured numbers, and why each step works the way it does.
+- [AGENTS.md](AGENTS.md): rules that are not visible from the code.
+
+## Tools
+
+- [tools/transcribe.py](tools/transcribe.py): speech → text with timecodes, local GigaAM v3, blocks cut on measured silence.
+- [tools/screentext.py](tools/screentext.py): screen → text with Windows' built-in OCR, frames taken when the screen settles, top strip cropped before OCR.
+- [tools/timeline.py](tools/timeline.py): speech and screen on one scale.
+- [tools/chapters.py](tools/chapters.py): meaningful parts; the model returns block numbers, never seconds.
+- [tools/hooks.py](tools/hooks.py): Reels and Threads hooks, each grounded in a quote, numbers checked.
+- [tools/autocut.py](tools/autocut.py): speed up idle and typing, blur notifications, cut overlays — one pass, constant memory.
+- [tools/send_tg.py](tools/send_tg.py): send the result to your own Telegram with correct geometry and a thumbnail.
+
+## Optional
+
+- [docs/hooks_instagram.md](docs/hooks_instagram.md), [docs/hooks_threads.md](docs/hooks_threads.md): how to find hooks for each platform (Russian).
+- [.env.example](.env.example): API key for chapters/hooks, bot token for send_tg.

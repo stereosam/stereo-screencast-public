@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+# working output next to the recordings
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.png
+*.jpg
+*.srt
+*.npz
+*.transcript.*
+*.screen.*
+*.timeline.*
+*.chapters.*
+*.hooks.*
