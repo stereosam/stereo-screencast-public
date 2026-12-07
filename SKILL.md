@@ -134,6 +134,21 @@ python $T/send_tg.py out.mp4 --caption "draft: part 2"
 Your own bot (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`). Width, height, duration and a
 thumbnail are always passed — without them Telegram shows a portrait video as a square.
 
+## After every video: lessons
+
+The human's corrections are the most valuable output of a run, and they vanish if they stay
+in the chat. When the result is accepted, sort every correction:
+
+- **This recording only** (drop part 3, keep that pause) — done, nowhere.
+- **This author or account** (which hooks they reject, how fast typing may be sped up, what
+  must never be on screen, caption wording) — append to `lessons.md` next to the project
+  files and read it before the next recording of the same author.
+- **The method** (a threshold that was wrong, a notification the mask missed, a hook the
+  checker let through) — propose a change to this skill: the rule, the number, the case.
+
+Write the reason with the rule, not just the instruction. Do not make the human repeat a
+correction twice.
+
 ## What this skill deliberately does not do
 
 Choose what to show, or publish. For podcasts, streams and talking heads use `reels`.
